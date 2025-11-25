@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Home - Health Checkup Portal</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: #f0f7f7;
+    color: #004d40;
+  }
+  header {
+    background: #00796b;
+    color: white;
+    padding: 20px 30px;
+    text-align: center;
+    position: relative;
+  }
+  #datetime {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  nav {
+    background: #004d40;
+    display: flex;
+    justify-content: center;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 22px;
+    font-weight: 600;
+  }
+  nav a:hover {
+    background: #00695c;
+  }
+  main {
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+  section {
+    margin-bottom: 30px;
+  }
+  h2 {
+    border-bottom: 3px solid #00796b;
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+  }
+  ul.doctors-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  ul.doctors-list li {
+    background: #e0f2f1;
+    margin: 8px 0;
+    padding: 12px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  ul.doctors-list li img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #00796b;
+  }
+  .reminder-alert {
+    background: #ffeb3b;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #795548;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Welcome to Health Checkup Portal</h1>
+  <div id="datetime"></div>
+</header>
+
+<nav>
+  <a href="home.html">Home</a>
+  <a href="instructions.html">Instructions</a> 
+  <a href="preparation.html">Preparation</a>
+  <a href="booking.html">Book Checkup</a>
+  <a href="cancel.html">Cancel Appointment</a>
+  <a href="contact.html">Contact Us</a>
+  <a href="settings.html">Settings</a>
+  <a href="logout.html">Logout</a>
+</nav>
+
+<main>
+
+  <div id="reminderAlert" class="reminder-alert" style="display:none;"></div>
+
+  <section id="aboutHospital">
+    <h2>About Our Hospital</h2>
+    <p>
+      Our hospital has been providing top-quality healthcare services for over 25 years.
+      Equipped with advanced medical technology and staffed by expert professionals,
+      we ensure comprehensive care tailored to your needs.
+    </p>
+  </section>
+
+  <section id="services">
+    <h2>Services Offered</h2>
+    <ul>
+      <li>General Health Checkups</li>
+      <li>Cardiology Tests</li>
+      <li>Diabetes Screening</li>
+      <li>Radiology and Imaging</li>
+      <li>Specialized Consultations</li>
+    </ul>
+  </section>
+
+  <section id="doctors">
+    <h2>Our Expert Doctors</h2>
+    <ul class="doctors-list">
+  <li>
+    <img src="https://ui-avatars.com/api/?name=Alice+Morgan&background=00796b&color=fff&size=80" alt="Dr. Alice Morgan" />
+    <span>Dr. Alice Morgan - Cardiologist</span>
+  </li>
+  <li>
+    <img src="https://ui-avatars.com/api/?name=Brian+Lee&background=00796b&color=fff&size=80" alt="Dr. Brian Lee" />
+    <span>Dr. Brian Lee - Endocrinologist</span>
+  </li>
+  <li>
+    <img src="https://ui-avatars.com/api/?name=Clara+Smith&background=00796b&color=fff&size=80" alt="Dr. Clara Smith" />
+    <span>Dr. Clara Smith - Radiologist</span>
+  </li>
+  <li>
+    <img src="https://ui-avatars.com/api/?name=Daniel+Patel&background=00796b&color=fff&size=80" alt="Dr. Daniel Patel" />
+    <span>Dr. Daniel Patel - General Physician</span>
+  </li>
+</ul>
+
+
+  </section>
+
+  <section id="healthTips">
+    <h2>Health Tips</h2>
+    <p>Stay hydrated, eat balanced meals, exercise regularly, and don’t forget your annual health checkup!</p>
+  </section>
+
+</main>
+
+<script>
+  // Show current date and time
+  function updateDateTime() {
+    const now = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const dateStr = now.toLocaleDateString(undefined, options);
+    const timeStr = now.toLocaleTimeString();
+    document.getElementById('datetime').textContent = `${dateStr} | ${timeStr}`;
+  }
+  setInterval(updateDateTime, 1000);
+  updateDateTime();
+
+  // Reminder feature
+  // Example: Retrieve reminder date/time from localStorage (set during booking)
+  const reminderKey = 'healthCheckupReminder';
+
+  function checkReminder() {
+    const reminderStr = localStorage.getItem(reminderKey);
+    if (!reminderStr) return;
+
+    const reminderDate = new Date(reminderStr);
+    const now = new Date();
+
+    // Show reminder alert if reminder date/time is within next hour
+    if (reminderDate > now && (reminderDate - now) <= 3600000) {
+      const alertDiv = document.getElementById('reminderAlert');
+      alertDiv.style.display = 'block';
+      alertDiv.textContent = `Reminder: Your health checkup is scheduled at ${reminderDate.toLocaleString()}`;
+    }
+  }
+  checkReminder();
+</script>
+
+</body>
+</html>

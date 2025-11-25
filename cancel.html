@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cancel Appointments</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: #f9f9f9; padding: 20px; }
+  .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+  h2 { color: #d32f2f; }
+  ul { list-style: none; padding: 0; }
+  li { margin-bottom: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+  button { background: #d32f2f; color: white; border: none; padding: 6px 15px; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #9a0007; }
+  .empty { color: #555; font-style: italic; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Your Appointments</h2>
+  <ul id="appointmentsList"></ul>
+  <p id="emptyMsg" class="empty" style="display:none;">No appointments found.</p>
+  <a href="home.html">Back to Home</a>
+</div>
+
+<script>
+  let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+  const listEl = document.getElementById('appointmentsList');
+  const emptyMsg = document.getElementById('emptyMsg');
+
+  function renderList() {
+    listEl.innerHTML = '';
+
+    if(bookings.length === 0) {
+      emptyMsg.style.display = 'block';
+      return;
+    } else {
+      emptyMsg.style.display = 'none';
+    }
+
+    bookings.forEach(b => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <div>
+          <strong>${b.fullName}</strong><br/>
+          Doctor: ${b.doctor}<br/>
+          Date: ${b.date} Time: ${b.time}
+        </div>
+        <button onclick="cancelAppointment(${b.id})">Cancel</button>
+      `;
+      listEl.appendChild(li);
+    });
+  }
+
+  function cancelAppointment(id) {
+    if(confirm('Are you sure you want to cancel this appointment?')) {
+      bookings = bookings.filter(b => b.id !== id);
+      localStorage.setItem('bookings', JSON.stringify(bookings));
+      alert('Appointment cancelled');
+      renderList();
+    }
+  }
+
+  renderList();
+</script>
+
+</body>
+</html>

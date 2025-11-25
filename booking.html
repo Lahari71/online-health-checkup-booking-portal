@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Book Health Checkup - Health Checkup Portal</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #e8f5f2;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: #00796b;
+    color: white;
+    padding: 20px 40px;
+    text-align: center;
+  }
+  nav {
+    background: #004d40;
+    display: flex;
+    justify-content: center;
+  }
+  nav a {
+    color: white;
+    padding: 14px 22px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  nav a:hover {
+    background: #00695c;
+  }
+  main {
+    max-width: 700px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 7px 25px rgba(0,0,0,0.1);
+  }
+  h2 {
+    color: #00796b;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+  label {
+    display: block;
+    margin: 15px 0 6px;
+    font-weight: 600;
+  }
+  input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1.8px solid #00796b;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+  button {
+    margin-top: 25px;
+    width: 100%;
+    background: #00796b;
+    color: white;
+    font-size: 1.2rem;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  button:hover {
+    background: #004d40;
+  }
+  .error {
+    color: red;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Health Checkup Portal</h1>
+</header>
+
+<nav>
+  <a href="home.html">Home</a>
+  <a href="booking.html">Book Checkup</a>
+  <a href="cancel.html">Cancel Appointment</a>
+  <a href="preparation.html">Preparation</a>
+  <a href="instructions.html">Instructions</a>  
+  <a href="contact.html">Contact Us</a>
+  <a href="settings.html">Settings</a>
+  <a href="logout.html">Logout</a>
+</nav>
+
+<main>
+  <h2>Book Your Health Checkup</h2>
+  <form id="bookingForm" onsubmit="return submitBooking()">
+    <label for="fullName">Full Name *</label>
+    <input type="text" id="fullName" placeholder="Enter your full name" required />
+
+    <label for="email">Email Address *</label>
+    <input type="email" id="email" placeholder="Enter your email" required />
+
+    <label for="phone">Phone Number *</label>
+    <input type="tel" id="phone" placeholder="Enter your phone number" required pattern="[0-9]{10}" title="10 digit phone number" />
+
+    <label for="date">Preferred Date *</label>
+    <input type="date" id="date" required min="" />
+
+    <label for="time">Preferred Time *</label>
+    <input type="time" id="time" required />
+
+    <label for="doctor">Select Doctor *</label>
+    <select id="doctor" required>
+      <option value="" disabled selected>Choose a doctor</option>
+      <option value="Dr. Alice Morgan - Cardiologist">Dr. Alice Morgan - Cardiologist</option>
+      <option value="Dr. Brian Lee - Endocrinologist">Dr. Brian Lee - Endocrinologist</option>
+      <option value="Dr. Clara Smith - Radiologist">Dr. Clara Smith - Radiologist</option>
+      <option value="Dr. Daniel Patel - General Physician">Dr. Daniel Patel - General Physician</option>
+    </select>
+
+    <label for="reminderDate">Set Reminder Date</label>
+    <input type="date" id="reminderDate" min="" />
+
+    <label for="reminderTime">Set Reminder Time</label>
+    <input type="time" id="reminderTime" />
+
+    <button type="submit">Book Appointment</button>
+    <p id="errorMsg" class="error"></p>
+  </form>
+</main>
+
+<script>
+  // Set today's date as min date for appointment and reminder
+  function setMinDate() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').setAttribute('min', today);
+    document.getElementById('reminderDate').setAttribute('min', today);
+  }
+  setMinDate();
+
+  function submitBooking() {
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+    const doctor = document.getElementById('doctor').value;
+    const reminderDate = document.getElementById('reminderDate').value;
+    const reminderTime = document.getElementById('reminderTime').value;
+    const errorMsg = document.getElementById('errorMsg');
+    errorMsg.textContent = '';
+
+    if (!fullName || !email || !phone || !date || !time || !doctor) {
+      errorMsg.textContent = 'Please fill all required fields.';
+      return false;
+    }
+
+    if ((reminderDate && !reminderTime) || (!reminderDate && reminderTime)) {
+      errorMsg.textContent = 'Please set both reminder date and time, or leave both empty.';
+      return false;
+    }
+
+    let reminderISO = null;
+    if (reminderDate && reminderTime) {
+      reminderISO = new Date(`${reminderDate}T${reminderTime}:00`).toISOString();
+      const appointmentISO = new Date(`${date}T${time}:00`);
+      if (new Date(reminderISO) > appointmentISO) {
+        errorMsg.textContent = 'Reminder cannot be after appointment date/time.';
+        return false;
+      }
+    }
+
+    const newBooking = {
+      id: Date.now(),
+      fullName,
+      email,
+      phone,
+      date,
+      time,
+      doctor,
+      reminder: reminderISO
+    };
+
+    // Store in bookings array
+    const existingBookings = JSON.parse(localStorage.getItem('bookings')) || [];
+    existingBookings.push(newBooking);
+    localStorage.setItem('bookings', JSON.stringify(existingBookings));
+
+    if (reminderISO) {
+      localStorage.setItem('healthCheckupReminder', reminderISO);
+    }
+
+    // Redirect to success.html with name param
+    window.location.href = `success.html?name=${encodeURIComponent(fullName)}`;
+    return false; // prevent form submission
+  }
+</script>
+
+</body>
+</html>

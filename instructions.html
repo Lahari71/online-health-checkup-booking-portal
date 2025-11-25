@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructions - Health Check-up Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f9ff;
+      color: #333;
+    }
+
+    header {
+      background: #2a73cc;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .step {
+      background: white;
+      margin: 15px 0;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+
+    .step h2 {
+      margin-top: 0;
+      color: #2a73cc;
+    }
+
+    .note {
+      background: #e8f3ff;
+      padding: 10px;
+      border-left: 4px solid #2a73cc;
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    footer {
+      background: #2a73cc;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 30px;
+    }
+
+    /* Highlight effect */
+    .highlight {
+      border: 2px solid #2a73cc;
+      background: #f0f7ff;
+      transition: 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>How to Use the Health Check-up Booking Portal</h1>
+  </header>
+<nav>
+  <a href="home.html">Home</a>
+  <a href="instructions.html">Instructions</a> 
+  <a href="preparation.html">Preparation</a>
+  <a href="booking.html">Book Checkup</a>
+  <a href="cancel.html">Cancel Appointment</a>
+  <a href="contact.html">Contact Us</a>
+  <a href="settings.html">Settings</a>
+  <a href="logout.html">Logout</a>
+</nav>
+
+  <main>
+    <section class="step">
+      <h2>1. Login</h2>
+      <p>Enter your registered email and password on the <strong>Login</strong> page. If you forgot your password, click <em>Forgot Password</em> to reset it.</p>
+    </section>
+
+    <section class="step">
+      <h2>2. Home</h2>
+      <p>After logging in, you’ll reach the <strong>Home</strong> page. Here you can view information about doctors, hospitals, and services.</p>
+    </section>
+
+    <section class="step">
+      <h2>3. Instructions</h2>
+      <p>This page (you’re here now!) explains how to use each feature of the portal.</p>
+    </section>
+
+    <section class="step">
+      <h2>4. Preparation</h2>
+      <p>Check the <strong>Preparation</strong> section for guidelines before your health check-up (e.g., fasting instructions, documents to bring).</p>
+    </section>
+
+    <section class="step">
+      <h2>5. Booking</h2>
+      <p>Go to the <strong>Booking</strong> page, select your preferred hospital, date, and time, and fill in all required fields before submitting.</p>
+    </section>
+
+    <section class="step">
+      <h2>6. Contact Us</h2>
+      <p>If you face any issues, visit <strong>Contact Us</strong> to reach our support team via phone, email, or chat.</p>
+    </section>
+
+    <section class="step">
+      <h2>7. Settings</h2>
+      <p>In the <strong>Settings</strong> page, you can change your password or update account details.</p>
+    </section>
+
+    <section class="step">
+      <h2>8. Logout</h2>
+      <p>When you’re done, click <strong>Logout</strong> to securely exit the portal.</p>
+    </section>
+
+    <div class="note">
+      <p>💡 Tip: Keep your login details safe and always log out after use, especially on shared devices.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Health Check-up Portal | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Highlight step when clicked
+    document.querySelectorAll('.step').forEach(step => {
+      step.addEventListener('click', () => {
+        step.classList.toggle('highlight');
+      });
+    });
+  </script>
+</body>
+</html>

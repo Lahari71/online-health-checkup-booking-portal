@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logout - Health Checkup Portal</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fce4ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .logout-box {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #c2185b;
+      margin-bottom: 15px;
+    }
+    p {
+      font-size: 1.1em;
+      margin-bottom: 25px;
+      color: #444;
+    }
+    a.button {
+      background: #c2185b;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a.button:hover {
+      background: #ad1457;
+    }
+  </style>
+</head>
+<body>
+  <div class="logout-box">
+    <h1>You’ve been logged out</h1>
+    <p>Your session has ended. Thank you for using our portal!</p>
+    <a href="login.html" class="button">Login Again</a>
+  </div>
+
+  <script>
+    // Clear user session data (for example)
+    localStorage.clear();
+    sessionStorage.clear();
+  </script>
+</body>
+</html>
