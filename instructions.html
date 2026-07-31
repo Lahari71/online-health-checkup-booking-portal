@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -137,5 +137,345 @@
       });
     });
   </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Instructions - Health Check-up Portal</title>
+
+<style>
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f5f9ff;
+  color: #333;
+}
+
+
+/* HEADER */
+
+header {
+  background: #2a73cc;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+
+/* NAVIGATION */
+
+nav {
+  background: #004d40;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 14px 20px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  background: #00695c;
+}
+
+
+/* MAIN */
+
+main {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+
+
+.step {
+
+  background: white;
+  margin: 15px 0;
+  padding: 15px;
+  border-radius: 8px;
+
+  box-shadow: 
+  0 2px 5px rgba(0,0,0,0.1);
+
+  cursor: pointer;
+
+}
+
+
+.step h2 {
+
+  margin-top:0;
+  color:#2a73cc;
+
+}
+
+
+.note {
+
+  background:#e8f3ff;
+
+  padding:10px;
+
+  border-left:4px solid #2a73cc;
+
+  margin-top:20px;
+
+  font-style:italic;
+
+}
+
+
+/* FOOTER */
+
+footer {
+
+background:#2a73cc;
+
+color:white;
+
+text-align:center;
+
+padding:10px;
+
+margin-top:30px;
+
+}
+
+
+/* CLICK EFFECT */
+
+.highlight {
+
+border:2px solid #2a73cc;
+
+background:#f0f7ff;
+
+transition:0.3s;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>
+How to Use the Health Check-up Booking Portal
+</h1>
+
+</header>
+
+
+
+<nav>
+
+<a href="home.html">Home</a>
+
+<a href="instructions.html">Instructions</a>
+
+<a href="preparation.html">Preparation</a>
+
+<a href="booking.html">Book Checkup</a>
+
+<a href="cancel.html">Cancel Appointment</a>
+
+<a href="contact.html">Contact Us</a>
+
+<a href="settings.html">Settings</a>
+
+<a href="logout.html">Logout</a>
+
+</nav>
+
+
+
+<main>
+
+
+<section class="step">
+
+<h2>1. Login</h2>
+
+<p>
+Enter your registered email and password on the Login page.
+If you are a new user, create an account using Register page.
+</p>
+
+</section>
+
+
+
+<section class="step">
+
+<h2>2. Home</h2>
+
+<p>
+After successful login, you will reach the Home page.
+Here you can view health check-up services and portal information.
+</p>
+
+</section>
+
+
+
+<section class="step">
+
+<h2>3. Instructions</h2>
+
+<p>
+This page explains how to use each feature of the Health Check-up Portal.
+</p>
+
+</section>
+
+
+
+
+<section class="step">
+
+<h2>4. Preparation</h2>
+
+<p>
+Check preparation guidelines before your health check-up,
+such as fasting instructions and required documents.
+</p>
+
+</section>
+
+
+
+
+<section class="step">
+
+<h2>5. Booking</h2>
+
+<p>
+Go to the Booking page, select doctor, appointment date,
+time and submit your booking details.
+</p>
+
+</section>
+
+
+
+
+<section class="step">
+
+<h2>6. Cancel Appointment</h2>
+
+<p>
+View your booked appointments and cancel unwanted appointments
+from the Cancel Appointment page.
+</p>
+
+</section>
+
+
+
+
+<section class="step">
+
+<h2>7. Contact Us</h2>
+
+<p>
+If you have any issues, use Contact Us page to send your message
+to the support team.
+</p>
+
+</section>
+
+
+
+
+<section class="step">
+
+<h2>8. Settings</h2>
+
+<p>
+In Settings page, you can change your account password and update details.
+</p>
+
+</section>
+
+
+
+
+<section class="step">
+
+<h2>9. Logout</h2>
+
+<p>
+Click Logout after completing your work to securely exit the portal.
+</p>
+
+</section>
+
+
+
+
+<div class="note">
+
+<p>
+💡 Tip: Keep your login details safe and always logout from shared devices.
+</p>
+
+</div>
+
+
+</main>
+
+
+
+
+<footer>
+
+<p>
+&copy; 2025 Health Check-up Portal | All Rights Reserved
+</p>
+
+</footer>
+
+
+
+<script>
+
+document.querySelectorAll('.step')
+.forEach(step=>{
+
+step.addEventListener(
+'click',
+()=>{
+
+step.classList.toggle(
+'highlight'
+);
+
+}
+
+);
+
+});
+
+
+</script>
+
+
 </body>
 </html>

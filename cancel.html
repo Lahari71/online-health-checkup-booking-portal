@@ -1,69 +1,403 @@
-<!DOCTYPE html>
-<html lang="en">
+<!-- <!DOCTYPE html>
+<html>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Cancel Appointments</title>
+<title>Cancel Appointment</title>
+
 <style>
-  body { font-family: 'Segoe UI', sans-serif; background: #f9f9f9; padding: 20px; }
-  .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
-  h2 { color: #d32f2f; }
-  ul { list-style: none; padding: 0; }
-  li { margin-bottom: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
-  button { background: #d32f2f; color: white; border: none; padding: 6px 15px; border-radius: 6px; cursor: pointer; }
-  button:hover { background: #9a0007; }
-  .empty { color: #555; font-style: italic; }
+body{
+font-family:Arial;
+padding:30px;
+}
+
+.box{
+border:1px solid #ccc;
+padding:15px;
+margin:10px;
+border-radius:10px;
+}
+
+button{
+background:red;
+color:white;
+border:none;
+padding:10px;
+cursor:pointer;
+}
 </style>
+
 </head>
+
 <body>
 
-<div class="container">
-  <h2>Your Appointments</h2>
-  <ul id="appointmentsList"></ul>
-  <p id="emptyMsg" class="empty" style="display:none;">No appointments found.</p>
-  <a href="home.html">Back to Home</a>
+<div style="margin-bottom:20px;">
+
+<button onclick="location.href='home.html'">
+Home
+</button>
+
+<button onclick="location.href='booking.html'">
+Book Appointment
+</button>
+
+<button onclick="location.href='cancel.html'">
+My Appointments
+</button>
+
+<button onclick="location.href='instructions.html'">
+Instructions
+</button>
+
+<button onclick="location.href='forgot.html'">
+Login
+</button>
+
+<button onclick="logout()">
+Logout
+</button>
+
 </div>
 
+<div id="result"></div>
+
 <script>
-  let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
-  const listEl = document.getElementById('appointmentsList');
-  const emptyMsg = document.getElementById('emptyMsg');
 
-  function renderList() {
-    listEl.innerHTML = '';
 
-    if(bookings.length === 0) {
-      emptyMsg.style.display = 'block';
-      return;
-    } else {
-      emptyMsg.style.display = 'none';
-    }
 
-    bookings.forEach(b => {
-      const li = document.createElement('li');
-      li.innerHTML = `
-        <div>
-          <strong>${b.fullName}</strong><br/>
-          Doctor: ${b.doctor}<br/>
-          Date: ${b.date} Time: ${b.time}
-        </div>
-        <button onclick="cancelAppointment(${b.id})">Cancel</button>
-      `;
-      listEl.appendChild(li);
-    });
-  }
+const email =
+localStorage.getItem(
+"userEmail"
+);
 
-  function cancelAppointment(id) {
-    if(confirm('Are you sure you want to cancel this appointment?')) {
-      bookings = bookings.filter(b => b.id !== id);
-      localStorage.setItem('bookings', JSON.stringify(bookings));
-      alert('Appointment cancelled');
-      renderList();
-    }
-  }
+window.cancelBooking =
+function(id){
 
-  renderList();
+fetch(
+"http://localhost:9090/cancel",
+{
+
+method:"POST",
+
+headers:{
+"Content-Type":
+"application/json"
+},
+
+body:
+JSON.stringify({
+id:id
+})
+
+}
+
+)
+
+.then(
+r=>r.text()
+)
+
+.then(msg=>{
+
+alert(msg);
+
+location.reload();
+
+})
+
+.catch(error=>{
+
+alert(
+"Delete failed"
+);
+
+console.log(error);
+
+});
+
+};
+
+fetch(
+`http://localhost:9090/mybookings?email=${email}`
+)
+
+.then(
+r=>r.text()
+)
+
+.then(data=>{
+
+document
+.getElementById(
+"result"
+)
+.innerHTML =
+data;
+
+});
+function logout(){
+
+localStorage.removeItem(
+"userEmail"
+);
+
+window.location.href=
+"forgot.html";
+
+}
+
 </script>
+
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Cancel Appointment</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+margin:0;
+background:#f5f5f5;
+}
+
+
+/* HEADER */
+
+header{
+background:#00796b;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+
+/* NAVIGATION */
+
+nav{
+background:#004d40;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+
+nav a{
+color:white;
+text-decoration:none;
+padding:14px 20px;
+font-weight:600;
+}
+
+
+nav a:hover{
+background:#00695c;
+}
+
+
+
+/* CONTENT */
+
+.container{
+
+max-width:800px;
+margin:30px auto;
+background:white;
+padding:20px;
+border-radius:10px;
+
+box-shadow:
+0 3px 10px rgba(0,0,0,0.1);
+
+}
+
+
+
+.box{
+
+border:1px solid #ccc;
+padding:15px;
+margin:10px;
+border-radius:10px;
+
+}
+
+
+
+button{
+
+background:red;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+
+}
+
+
+button:hover{
+
+background:#b30000;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>
+My Appointments
+</h1>
+
+</header>
+
+
+
+<nav>
+
+<a href="home.html">Home</a>
+
+<a href="instructions.html">Instructions</a>
+
+<a href="preparation.html">Preparation</a>
+
+<a href="booking.html">Book Checkup</a>
+
+<a href="cancel.html">Cancel Appointment</a>
+
+<a href="contact.html">Contact Us</a>
+
+<a href="settings.html">Settings</a>
+
+<a href="logout.html">Logout</a>
+
+</nav>
+
+
+
+<div class="container">
+
+
+<h2>Your Appointments</h2>
+
+
+<div id="result">
+
+</div>
+
+
+</div>
+
+
+
+
+<script>
+
+
+const email =
+localStorage.getItem(
+"userEmail"
+);
+
+
+
+window.cancelBooking =
+function(id){
+
+
+fetch(
+"http://localhost:9090/cancel",
+{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":
+"application/json"
+
+},
+
+body:
+JSON.stringify({
+
+id:id
+
+})
+
+}
+
+)
+
+.then(
+r=>r.text()
+)
+
+.then(msg=>{
+
+
+alert(msg);
+
+location.reload();
+
+
+})
+
+.catch(error=>{
+
+
+alert(
+"Delete failed"
+);
+
+console.log(error);
+
+
+});
+
+
+};
+
+
+
+
+fetch(
+
+`http://localhost:9090/mybookings?email=${email}`
+
+)
+
+
+.then(
+r=>r.text()
+)
+
+
+.then(data=>{
+
+
+document
+.getElementById("result")
+.innerHTML=data;
+
+
+});
+
+
+
+
+</script>
+
 
 </body>
 </html>

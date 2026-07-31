@@ -110,32 +110,78 @@
 </main>
 
 <script>
-  function changePassword() {
-    const currentPass = document.getElementById('currentPass').value.trim();
-    const newPass = document.getElementById('newPass').value.trim();
-    const confirmPass = document.getElementById('confirmPass').value.trim();
-    const success = document.getElementById('success');
+ 
 
-    if (!currentPass || !newPass || !confirmPass) {
-      alert('Please fill all fields.');
-      return false;
-    }
+function changePassword(){
 
-    if (newPass.length < 6) {
-      alert('New password should be at least 6 characters.');
-      return false;
-    }
+const email =
+localStorage.getItem(
+"userEmail"
+);
 
-    if (newPass !== confirmPass) {
-      alert('New password and confirmation do not match.');
-      return false;
-    }
+fetch(
+"http://localhost:9090/changePassword",
+{
 
-    // Simulate password change success
-    success.textContent = 'Password updated successfully!';
-    document.getElementById('settingsForm').reset();
-    return false; // Prevent actual submit
-  }
+method:"POST",
+
+headers:{
+"Content-Type":
+"application/json"
+},
+
+body:
+JSON.stringify({
+
+email:
+
+email,
+
+currentPass:
+
+document.getElementById(
+"currentPass"
+).value,
+
+newPass:
+
+document.getElementById(
+"newPass"
+).value
+
+})
+
+}
+
+)
+
+.then(
+r=>r.text()
+)
+
+.then(msg=>{
+
+alert(msg);
+
+if(
+msg==="Password Updated"
+){
+
+document
+.getElementById(
+"settingsForm"
+)
+.reset();
+
+}
+
+});
+
+return false;
+
+}
+
+
 </script>
 
 </body>

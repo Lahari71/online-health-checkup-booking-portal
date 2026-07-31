@@ -5,85 +5,115 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Home - Health Checkup Portal</title>
 <style>
-  body {
+
+body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
-    background: #f0f7f7;
+
+    background-image: 
+    linear-gradient(
+        rgba(240,247,247,0.85),
+        rgba(240,247,247,0.85)
+    ),
+    url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
     color: #004d40;
-  }
-  header {
-    background: #00796b;
-    color: white;
-    padding: 20px 30px;
-    text-align: center;
-    position: relative;
-  }
-  #datetime {
-    position: absolute;
-    top: 20px;
-    right: 30px;
-    font-size: 1.1rem;
-    font-weight: 600;
-  }
-  nav {
-    background: #004d40;
-    display: flex;
-    justify-content: center;
-  }
-  nav a {
-    color: white;
-    text-decoration: none;
-    padding: 15px 22px;
-    font-weight: 600;
-  }
-  nav a:hover {
-    background: #00695c;
-  }
-  main {
-    max-width: 900px;
-    margin: 30px auto;
-    background: white;
-    padding: 30px 40px;
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-  }
-  section {
-    margin-bottom: 30px;
-  }
-  h2 {
-    border-bottom: 3px solid #00796b;
-    padding-bottom: 8px;
-    margin-bottom: 18px;
-  }
-  ul.doctors-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  ul.doctors-list li {
-    background: #e0f2f1;
-    margin: 8px 0;
-    padding: 12px 20px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-  }
-  ul.doctors-list li img {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #00796b;
-  }
-  .reminder-alert {
-    background: #ffeb3b;
-    padding: 15px 20px;
-    border-radius: 12px;
-    font-weight: 600;
-    margin-bottom: 20px;
-    text-align: center;
-    color: #795548;
-  }
+}
+
+
+/* HEADER */
+
+header {
+    background: rgba(0,121,107,0.9);
+    color:white;
+    padding:20px 30px;
+    text-align:center;
+    position:relative;
+}
+
+
+/* NAVIGATION */
+
+nav {
+    background:rgba(0,77,64,0.95);
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+
+nav a {
+    color:white;
+    text-decoration:none;
+    padding:15px 22px;
+    font-weight:600;
+}
+
+
+nav a:hover {
+    background:#00695c;
+}
+
+
+/* CONTENT BOX */
+
+main {
+
+    max-width:900px;
+    margin:30px auto;
+
+    background:rgba(255,255,255,0.92);
+
+    padding:30px 40px;
+
+    border-radius:15px;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,0.2);
+
+}
+
+
+/* DOCTOR CARDS */
+
+ul.doctors-list li {
+
+    background:#e0f2f1;
+
+    margin:8px 0;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+ul.doctors-list li img {
+
+    width:80px;
+
+    height:80px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:2px solid #00796b;
+
+}
+
+
 </style>
 </head>
 <body>

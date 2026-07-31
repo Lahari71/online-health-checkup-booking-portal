@@ -79,27 +79,55 @@
   </div>
 
 <script>
-  function validateLogin() {
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value.trim();
-    const errorDiv = document.getElementById('error');
+ function validateLogin() {
 
-    if (!email || !password) {
-      errorDiv.textContent = 'Please fill in both email and password.';
-      return false;
-    }
-    // Simple email format check
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email)) {
-      errorDiv.textContent = 'Please enter a valid email address.';
-      return false;
-    }
+const email = document.getElementById('email').value.trim();
+const password = document.getElementById('password').value.trim();
+const errorDiv = document.getElementById('error');
 
-    // Simulate successful login (You can replace with real authentication)
-    alert('Login successful! Redirecting to Home page...');
-    window.location.href = 'home.html'; // Redirect to home page
-    return false; // Prevent actual form submission
-  }
+errorDiv.textContent = '';
+
+if (!email || !password) {
+errorDiv.textContent = 'Please fill in both email and password.';
+return false;
+}
+
+fetch("http://localhost:9090/login", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+email: email,
+password: password
+})
+})
+.then(res => res.text())
+.then(data => {
+
+if(data==="Login Success"){
+
+localStorage.setItem(
+"userEmail",
+email
+);
+
+window.location.href=
+"home.html";
+
+}
+
+
+ else {
+
+errorDiv.textContent = "Invalid email or password";
+
+}
+
+});
+
+return false;
+}
 </script>
 </body>
 </html>
